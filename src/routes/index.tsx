@@ -1,23 +1,82 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { SiteShell } from "@/components/SiteShell";
+import { getRequestOrigin } from "@/lib/origin.functions";
+import { AUTHOR, BOOK, ORCID_URL, SOM } from "@/lib/works";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const TITLE = "Gabriel Bernardo Emmi Rodríguez — Investigador independiente";
+const DESC =
+  "Investigador independiente; trabajos sobre infraestructuras digitales adaptativas, configuración del contexto de referencia, comparación social y psicología del comportamiento.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  loader: async () => ({ origin: await getRequestOrigin() }),
+  head: ({ loaderData }) => {
+    const url = `${loaderData?.origin ?? ""}/`;
+    return {
+      meta: [
+        { title: TITLE },
+        { name: "description", content: DESC },
+        { property: "og:title", content: TITLE },
+        { property: "og:description", content: DESC },
+        { property: "og:type", content: "profile" },
+        { property: "og:url", content: url },
+      ],
+      links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: AUTHOR,
+            description: DESC,
+            url,
+            sameAs: [ORCID_URL],
+            identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0007-4586-6325" },
+            address: { "@type": "PostalAddress", addressLocality: "Mar del Plata", addressCountry: "AR" },
+          }),
+        },
+      ],
+    };
+  },
+  component: Home,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function Home() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <SiteShell>
+      <p className="eyebrow">Perfil de investigador</p>
+      <h1 className="mt-3 text-4xl sm:text-5xl font-semibold">{AUTHOR}</h1>
+      <p className="mt-6 text-lg text-foreground/90">{DESC}</p>
+      <p className="mt-3 text-muted-foreground">Mar del Plata, Argentina</p>
+      <p className="mt-4">
+        ORCID:{" "}
+        <a className="link" href={ORCID_URL} rel="me">
+          {ORCID_URL}
+        </a>
+      </p>
+
+      <h2 className="mt-14 text-2xl font-semibold">Trabajos</h2>
+      <ul className="mt-6 space-y-8">
+        <li>
+          <p className="eyebrow">Working paper · Trabajo teórico · 2026</p>
+          <h3 className="mt-2 text-xl">
+            <Link to="/sesgo-del-observador-modelado" className="link">
+              {SOM.title}
+            </Link>
+          </h3>
+        </li>
+        <li>
+          <p className="eyebrow">Libro · 2026</p>
+          <h3 className="mt-2 text-xl">
+            <Link to="/libro-por-que-me-siento-asi" className="link">
+              {BOOK.title}
+            </Link>
+          </h3>
+        </li>
+      </ul>
+      <p className="mt-10">
+        <Link to="/publicaciones" className="btn-outline">Ver todas las publicaciones</Link>
+      </p>
+    </SiteShell>
   );
 }

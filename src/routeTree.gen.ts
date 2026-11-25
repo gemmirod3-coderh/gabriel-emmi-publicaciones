@@ -10,33 +10,90 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LibroPorQueMeSientoAsiRouteImport } from './routes/libro-por-que-me-siento-asi'
+import { Route as PublicacionesRouteImport } from './routes/publicaciones'
+import { Route as SesgoDelObservadorModeladoRouteImport } from './routes/sesgo-del-observador-modelado'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LibroPorQueMeSientoAsiRoute = LibroPorQueMeSientoAsiRouteImport.update({
+  id: '/libro-por-que-me-siento-asi',
+  path: '/libro-por-que-me-siento-asi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicacionesRoute = PublicacionesRouteImport.update({
+  id: '/publicaciones',
+  path: '/publicaciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SesgoDelObservadorModeladoRoute =
+  SesgoDelObservadorModeladoRouteImport.update({
+    id: '/sesgo-del-observador-modelado',
+    path: '/sesgo-del-observador-modelado',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
+  '/publicaciones': typeof PublicacionesRoute
+  '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
+  '/publicaciones': typeof PublicacionesRoute
+  '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
+  '/publicaciones': typeof PublicacionesRoute
+  '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/libro-por-que-me-siento-asi'
+    | '/publicaciones'
+    | '/sesgo-del-observador-modelado'
+    | '/sitemap.xml'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/libro-por-que-me-siento-asi'
+    | '/publicaciones'
+    | '/sesgo-del-observador-modelado'
+    | '/sitemap.xml'
+  id:
+    | '__root__'
+    | '/'
+    | '/libro-por-que-me-siento-asi'
+    | '/publicaciones'
+    | '/sesgo-del-observador-modelado'
+    | '/sitemap.xml'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LibroPorQueMeSientoAsiRoute: typeof LibroPorQueMeSientoAsiRoute
+  PublicacionesRoute: typeof PublicacionesRoute
+  SesgoDelObservadorModeladoRoute: typeof SesgoDelObservadorModeladoRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +105,43 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/libro-por-que-me-siento-asi': {
+      id: '/libro-por-que-me-siento-asi'
+      path: '/libro-por-que-me-siento-asi'
+      fullPath: '/libro-por-que-me-siento-asi'
+      preLoaderRoute: typeof LibroPorQueMeSientoAsiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publicaciones': {
+      id: '/publicaciones'
+      path: '/publicaciones'
+      fullPath: '/publicaciones'
+      preLoaderRoute: typeof PublicacionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sesgo-del-observador-modelado': {
+      id: '/sesgo-del-observador-modelado'
+      path: '/sesgo-del-observador-modelado'
+      fullPath: '/sesgo-del-observador-modelado'
+      preLoaderRoute: typeof SesgoDelObservadorModeladoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LibroPorQueMeSientoAsiRoute: LibroPorQueMeSientoAsiRoute,
+  PublicacionesRoute: PublicacionesRoute,
+  SesgoDelObservadorModeladoRoute: SesgoDelObservadorModeladoRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
