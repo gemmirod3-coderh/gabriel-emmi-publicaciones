@@ -5,6 +5,7 @@ export const SITE_NAME = "Gabriel Bernardo Emmi Rodríguez — Publicaciones";
 
 export const SOM = {
   path: "/sesgo-del-observador-modelado",
+  fulltextPath: "/sesgo-del-observador-modelado/fulltext.pdf",
   title:
     "Sesgo del Observador Modelado (SOM): Configuración adaptativa del contexto de referencia mediante infraestructuras digitales de selección, personalización, generación y mediación",
   shortTitle: "Sesgo del Observador Modelado (SOM)",

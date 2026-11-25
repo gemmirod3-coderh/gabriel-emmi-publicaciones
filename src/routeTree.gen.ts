@@ -14,6 +14,7 @@ import { Route as LibroPorQueMeSientoAsiRouteImport } from './routes/libro-por-q
 import { Route as PublicacionesRouteImport } from './routes/publicaciones'
 import { Route as SesgoDelObservadorModeladoRouteImport } from './routes/sesgo-del-observador-modelado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SesgoDelObservadorModeladoFulltextDotpdfRouteImport } from './routes/sesgo-del-observador-modelado_.fulltext[.]pdf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,6 +42,12 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SesgoDelObservadorModeladoFulltextDotpdfRoute =
+  SesgoDelObservadorModeladoFulltextDotpdfRouteImport.update({
+    id: '/sesgo-del-observador-modelado_/fulltext.pdf',
+    path: '/sesgo-del-observador-modelado/fulltext.pdf',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -48,6 +55,7 @@ export interface FileRoutesByFullPath {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -55,6 +63,7 @@ export interface FileRoutesByTo {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -63,6 +72,7 @@ export interface FileRoutesById {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sesgo-del-observador-modelado_/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -72,6 +82,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/sesgo-del-observador-modelado/fulltext.pdf'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -79,6 +90,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/sesgo-del-observador-modelado/fulltext.pdf'
   id:
     | '__root__'
     | '/'
@@ -86,6 +98,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/sesgo-del-observador-modelado_/fulltext.pdf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -94,6 +107,7 @@ export interface RootRouteChildren {
   PublicacionesRoute: typeof PublicacionesRoute
   SesgoDelObservadorModeladoRoute: typeof SesgoDelObservadorModeladoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SesgoDelObservadorModeladoFulltextDotpdfRoute: typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -133,6 +147,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sesgo-del-observador-modelado_/fulltext.pdf': {
+      id: '/sesgo-del-observador-modelado_/fulltext.pdf'
+      path: '/sesgo-del-observador-modelado/fulltext.pdf'
+      fullPath: '/sesgo-del-observador-modelado/fulltext.pdf'
+      preLoaderRoute: typeof SesgoDelObservadorModeladoFulltextDotpdfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -142,6 +163,8 @@ const rootRouteChildren: RootRouteChildren = {
   PublicacionesRoute: PublicacionesRoute,
   SesgoDelObservadorModeladoRoute: SesgoDelObservadorModeladoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SesgoDelObservadorModeladoFulltextDotpdfRoute:
+    SesgoDelObservadorModeladoFulltextDotpdfRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

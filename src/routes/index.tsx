@@ -18,6 +18,7 @@ export const Route = createFileRoute("/")({
         { property: "og:title", content: TITLE },
         { property: "og:description", content: DESC },
         { property: "og:type", content: "profile" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: url },
       ],
       links: [{ rel: "canonical", href: url }],

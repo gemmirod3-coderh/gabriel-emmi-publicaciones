@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Serve SOM full text through the adjacent public server route using a fixed Zenodo source and a Web Streams helper; this keeps scholarly PDF links same-origin without duplicating or modifying files.

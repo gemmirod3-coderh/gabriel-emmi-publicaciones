@@ -10,6 +10,7 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
   loader: async () => ({ origin: await getRequestOrigin() }),
   head: ({ loaderData }) => {
     const url = `${loaderData?.origin ?? ""}${SOM.path}`;
+    const pdfUrl = `${loaderData?.origin ?? ""}${SOM.fulltextPath}`;
     const d = SOM.date.replaceAll("-", "/");
     return {
       meta: [
@@ -18,14 +19,14 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
         { property: "og:title", content: SOM.title },
         { property: "og:description", content: DESC },
         { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
         { property: "og:url", content: url },
         { name: "citation_title", content: SOM.title },
         { name: "citation_author", content: AUTHOR },
         { name: "citation_author_orcid", content: ORCID_URL },
         { name: "citation_publication_date", content: d },
         { name: "citation_online_date", content: d },
-        { name: "citation_technical_report_institution", content: "Zenodo" },
-        { name: "citation_pdf_url", content: SOM.pdfUrl },
+        { name: "citation_pdf_url", content: pdfUrl },
         { name: "citation_doi", content: SOM.doi },
         { name: "citation_abstract", content: SOM.abstractEn },
         { name: "citation_keywords", content: SOM.keywords.join("; ") },
@@ -36,7 +37,7 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
       ],
       links: [
         { rel: "canonical", href: url },
-        { rel: "alternate", type: "application/pdf", href: SOM.pdfUrl },
+        { rel: "alternate", type: "application/pdf", href: pdfUrl },
       ],
       scripts: [
         {
@@ -57,8 +58,8 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
             sameAs: [SOM.doiUrl, SOM.zenodoUrl],
             isAccessibleForFree: true,
             license: SOM.licenseUrl,
-            publisher: { "@type": "Organization", name: "Zenodo", url: "https://zenodo.org" },
-            encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: SOM.pdfUrl },
+            isPartOf: { "@type": "CreativeWork", name: "Zenodo", url: SOM.zenodoUrl },
+            encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: pdfUrl },
             url,
             mainEntityOfPage: url,
           }),
@@ -84,7 +85,7 @@ function SomPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a className="btn-primary" href={SOM.pdfUrl}>Descargar PDF</a>
+          <a className="btn-primary" href={SOM.fulltextPath}>Descargar PDF</a>
           <a className="btn-outline" href={SOM.zenodoUrl}>Registro oficial en Zenodo</a>
         </div>
 
