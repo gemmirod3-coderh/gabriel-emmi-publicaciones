@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { AUTHOR, ORCID_URL } from "@/lib/works";
+import { AUTHOR, ORCID_URL, SCHOLAR_URL } from "@/lib/works";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +17,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Link to="/" className="nav-link" activeOptions={{ exact: true }}>Inicio</Link>
             <Link to="/publicaciones" className="nav-link">Publicaciones</Link>
             <a href={ORCID_URL} className="nav-link" rel="me">ORCID</a>
+            <a href={SCHOLAR_URL} className="nav-link" rel="me">Google Scholar</a>
           </nav>
         </div>
       </header>
@@ -29,7 +30,11 @@ export function SiteShell({ children }: { children: ReactNode }) {
             Página de descubrimiento mantenida por el autor. Los registros canónicos y los DOI
             pertenecen a <a className="link" href="https://zenodo.org">Zenodo</a>.
           </p>
-          <p><a className="link" href={ORCID_URL}>ORCID {ORCID_URL.split("/").pop()}</a></p>
+          <p>
+            <a className="link" href={ORCID_URL}>ORCID {ORCID_URL.split("/").pop()}</a>
+            {" · "}
+            <a className="link" href={SCHOLAR_URL} rel="me">Google Scholar</a>
+          </p>
         </div>
       </footer>
     </div>

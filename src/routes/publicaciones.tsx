@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { getRequestOrigin } from "@/lib/origin.functions";
-import { AUTHOR, BOOK, ORCID_URL, SOM } from "@/lib/works";
+import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
 const TITLE = "Publicaciones — Gabriel Bernardo Emmi Rodriguez";
 const DESC = "Bibliografía de Gabriel Bernardo Emmi Rodriguez: working paper SOM y libro, con DOI y registros en Zenodo.";
@@ -31,8 +31,9 @@ function Pubs() {
     <SiteShell>
       <h1 className="text-4xl font-semibold">Publicaciones</h1>
       <p className="mt-4 text-muted-foreground">
-        Registros canónicos en Zenodo. Perfil:{" "}
-        <a className="link" href={ORCID_URL}>ORCID</a>.
+        Registros canónicos en Zenodo. Perfiles:{" "}
+        <a className="link" href={ORCID_URL}>ORCID</a> ·{" "}
+        <a className="link" href={SCHOLAR_URL} rel="me">Google Scholar</a>.
       </p>
       <ol className="mt-10 space-y-10">
         <li className="border-l-2 border-primary pl-5">

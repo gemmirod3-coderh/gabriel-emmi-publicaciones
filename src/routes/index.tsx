@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
 import { getRequestOrigin } from "@/lib/origin.functions";
-import { AUTHOR, BOOK, ORCID_URL, SOM } from "@/lib/works";
+import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
 const TITLE = "Gabriel Bernardo Emmi Rodriguez — Investigador independiente";
 const DESC =
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/")({
             name: AUTHOR,
             description: DESC,
             url,
-            sameAs: [ORCID_URL],
+            sameAs: [ORCID_URL, SCHOLAR_URL],
             identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0007-4586-6325" },
           }),
         },
@@ -51,6 +51,12 @@ function Home() {
         ORCID:{" "}
         <a className="link" href={ORCID_URL} rel="me">
           {ORCID_URL}
+        </a>
+      </p>
+      <p className="mt-2">
+        Google Scholar:{" "}
+        <a className="link" href={SCHOLAR_URL} rel="me">
+          {SCHOLAR_URL}
         </a>
       </p>
 
