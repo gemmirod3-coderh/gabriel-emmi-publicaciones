@@ -8,7 +8,7 @@ const DESC =
 export const Route = createFileRoute("/sesgo-del-observador-modelado")({
   head: () => {
     const url = `${SITE_ORIGIN}${SOM.path}`;
-    const pdfUrl = `${SITE_ORIGIN}${SOM.fulltextPath}`;
+    const pdfUrl = SOM.pdfUrl;
     const d = SOM.date.replaceAll("-", "/");
     return {
       meta: [
