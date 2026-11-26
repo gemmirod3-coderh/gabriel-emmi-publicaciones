@@ -12,7 +12,7 @@ describe("Public SOM PDF", () => {
     }));
     vi.stubGlobal("fetch", fetchSource);
     const response = await streamSomPdf();
-    expect(fetchSource.mock.calls[0]?.[0]).toBe("https://zenodo.org/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf?download=1");
+    expect(fetchSource.mock.calls[0]?.[0]).toBe("https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content");
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toBe("application/pdf");
     expect(response.headers.get("Content-Length")).toBe(String(bytes.length));

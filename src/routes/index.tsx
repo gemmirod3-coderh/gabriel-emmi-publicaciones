@@ -33,7 +33,6 @@ export const Route = createFileRoute("/")({
             url,
             sameAs: [ORCID_URL],
             identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0007-4586-6325" },
-            address: { "@type": "PostalAddress", addressLocality: "Mar del Plata", addressCountry: "AR" },
           }),
         },
       ],
@@ -48,7 +47,6 @@ function Home() {
       <p className="eyebrow">Perfil de investigador</p>
       <h1 className="mt-3 text-4xl sm:text-5xl font-semibold">{AUTHOR}</h1>
       <p className="mt-6 text-lg text-foreground/90">{DESC}</p>
-      <p className="mt-3 text-muted-foreground">Mar del Plata, Argentina</p>
       <p className="mt-4">
         ORCID:{" "}
         <a className="link" href={ORCID_URL} rel="me">

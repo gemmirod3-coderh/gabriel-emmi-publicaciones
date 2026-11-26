@@ -29,7 +29,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             Página de descubrimiento mantenida por el autor. Los registros canónicos y los DOI
             pertenecen a <a className="link" href="https://zenodo.org">Zenodo</a>.
           </p>
-          <p>Mar del Plata, Argentina · <a className="link" href={ORCID_URL}>ORCID {ORCID_URL.split("/").pop()}</a></p>
+          <p><a className="link" href={ORCID_URL}>ORCID {ORCID_URL.split("/").pop()}</a></p>
         </div>
       </footer>
     </div>

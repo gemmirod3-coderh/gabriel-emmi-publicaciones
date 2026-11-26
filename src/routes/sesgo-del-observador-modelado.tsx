@@ -1,16 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MetaRow, SiteShell } from "@/components/SiteShell";
-import { getRequestOrigin } from "@/lib/origin.functions";
-import { AUTHOR, ORCID_ID, ORCID_URL, SOM } from "@/lib/works";
+import { AUTHOR, ORCID_ID, ORCID_URL, SITE_ORIGIN, SOM } from "@/lib/works";
 
 const DESC =
   "Working paper teórico (v3.0, 2026) de Gabriel Bernardo Emmi Rodríguez sobre el Sesgo del Observador Modelado (SOM) y la configuración adaptativa del contexto de referencia.";
 
 export const Route = createFileRoute("/sesgo-del-observador-modelado")({
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  head: ({ loaderData }) => {
-    const url = `${loaderData?.origin ?? ""}${SOM.path}`;
-    const pdfUrl = `${loaderData?.origin ?? ""}${SOM.fulltextPath}`;
+  head: () => {
+    const url = `${SITE_ORIGIN}${SOM.path}`;
+    const pdfUrl = `${SITE_ORIGIN}${SOM.fulltextPath}`;
     const d = SOM.date.replaceAll("-", "/");
     return {
       meta: [
