@@ -3,7 +3,7 @@ import { MetaRow, SiteShell } from "@/components/SiteShell";
 import { AUTHOR, ORCID_ID, ORCID_URL, SITE_ORIGIN, SOM } from "@/lib/works";
 
 const DESC =
-  "Working paper teórico (v3.0, 2026) de Gabriel Bernardo Emmi Rodríguez sobre el Sesgo del Observador Modelado (SOM) y la configuración adaptativa del contexto de referencia.";
+  "Working paper teórico (v3.0, 2026) de Gabriel Bernardo Emmi Rodriguez sobre el Sesgo del Observador Modelado (SOM) y la configuración adaptativa del contexto de referencia.";
 
 export const Route = createFileRoute("/sesgo-del-observador-modelado")({
   head: () => {
@@ -83,7 +83,7 @@ function SomPage() {
         </p>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <a className="btn-primary" href={SOM.fulltextPath}>Descargar PDF</a>
+          <a className="btn-primary" href={SOM.pdfUrl}>Descargar PDF</a>
           <a className="btn-outline" href={SOM.zenodoUrl}>Registro oficial en Zenodo</a>
         </div>
 

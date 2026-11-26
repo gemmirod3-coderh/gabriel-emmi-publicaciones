@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { getRequestOrigin } from "@/lib/origin.functions";
 import { AUTHOR, BOOK, ORCID_URL, SOM } from "@/lib/works";
 
-const TITLE = "Gabriel Bernardo Emmi Rodríguez — Investigador independiente";
+const TITLE = "Gabriel Bernardo Emmi Rodriguez — Investigador independiente";
 const DESC =
   "Investigador independiente; trabajos sobre infraestructuras digitales adaptativas, configuración del contexto de referencia, comparación social y psicología del comportamiento.";
 

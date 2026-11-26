@@ -1,8 +1,8 @@
-export const AUTHOR = "Gabriel Bernardo Emmi Rodríguez";
+export const AUTHOR = "Gabriel Bernardo Emmi Rodriguez";
 export const ORCID_ID = "0009-0007-4586-6325";
 export const ORCID_URL = `https://orcid.org/${ORCID_ID}`;
 export const SITE_ORIGIN = "https://gabriel-emmi-publicaciones.lovable.app";
-export const SITE_NAME = "Gabriel Bernardo Emmi Rodríguez — Publicaciones";
+export const SITE_NAME = "Gabriel Bernardo Emmi Rodriguez — Publicaciones";
 
 export const SOM = {
   path: "/sesgo-del-observador-modelado",

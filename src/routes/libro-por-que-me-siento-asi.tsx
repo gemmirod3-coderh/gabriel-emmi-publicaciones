@@ -78,10 +78,6 @@ function BookPage() {
             Esta obra se distribuye bajo <a className="link" href={BOOK.licenseUrl}>{BOOK.license}</a>: puede
             compartirse citando al autor, solo con fines no comerciales y sin modificaciones.
           </p>
-          <p className="text-muted-foreground">
-            Nota: el registro de Zenodo muestra actualmente el apellido como «Rodriguez» (sin tilde);
-            en este sitio se usa la forma normalizada «Rodríguez».
-          </p>
         </section>
 
         <section className="mt-10 text-sm text-muted-foreground">
