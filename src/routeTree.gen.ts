@@ -10,15 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CurriculumRouteImport } from './routes/curriculum'
 import { Route as LibroPorQueMeSientoAsiRouteImport } from './routes/libro-por-que-me-siento-asi'
 import { Route as PublicacionesRouteImport } from './routes/publicaciones'
 import { Route as SesgoDelObservadorModeladoRouteImport } from './routes/sesgo-del-observador-modelado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnCvRouteImport } from './routes/en/cv'
+import { Route as EnPublicationsRouteImport } from './routes/en/publications'
 import { Route as SesgoDelObservadorModeladoFulltextDotpdfRouteImport } from './routes/sesgo-del-observador-modelado_.fulltext[.]pdf'
+import { Route as EnBookWhyDoIFeelThisWayRouteImport } from './routes/en/book/why-do-i-feel-this-way'
+import { Route as EnResearchModeledObserverBiasRouteImport } from './routes/en/research/modeled-observer-bias'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CurriculumRoute = CurriculumRouteImport.update({
+  id: '/curriculum',
+  path: '/curriculum',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibroPorQueMeSientoAsiRoute = LibroPorQueMeSientoAsiRouteImport.update({
@@ -42,72 +53,140 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnCvRoute = EnCvRouteImport.update({
+  id: '/en/cv',
+  path: '/en/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPublicationsRoute = EnPublicationsRouteImport.update({
+  id: '/en/publications',
+  path: '/en/publications',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SesgoDelObservadorModeladoFulltextDotpdfRoute =
   SesgoDelObservadorModeladoFulltextDotpdfRouteImport.update({
     id: '/sesgo-del-observador-modelado_/fulltext.pdf',
     path: '/sesgo-del-observador-modelado/fulltext.pdf',
     getParentRoute: () => rootRouteImport,
   } as any)
+const EnBookWhyDoIFeelThisWayRoute = EnBookWhyDoIFeelThisWayRouteImport.update({
+  id: '/en/book/why-do-i-feel-this-way',
+  path: '/en/book/why-do-i-feel-this-way',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnResearchModeledObserverBiasRoute =
+  EnResearchModeledObserverBiasRouteImport.update({
+    id: '/en/research/modeled-observer-bias',
+    path: '/en/research/modeled-observer-bias',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/curriculum': typeof CurriculumRoute
   '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/en/cv': typeof EnCvRoute
+  '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
+  '/en/': typeof EnIndexRoute
+  '/en/book/why-do-i-feel-this-way': typeof EnBookWhyDoIFeelThisWayRoute
+  '/en/research/modeled-observer-bias': typeof EnResearchModeledObserverBiasRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/curriculum': typeof CurriculumRoute
   '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/en/cv': typeof EnCvRoute
+  '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
+  '/en': typeof EnIndexRoute
+  '/en/book/why-do-i-feel-this-way': typeof EnBookWhyDoIFeelThisWayRoute
+  '/en/research/modeled-observer-bias': typeof EnResearchModeledObserverBiasRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/curriculum': typeof CurriculumRoute
   '/libro-por-que-me-siento-asi': typeof LibroPorQueMeSientoAsiRoute
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/en/cv': typeof EnCvRoute
+  '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado_/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
+  '/en/': typeof EnIndexRoute
+  '/en/book/why-do-i-feel-this-way': typeof EnBookWhyDoIFeelThisWayRoute
+  '/en/research/modeled-observer-bias': typeof EnResearchModeledObserverBiasRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/curriculum'
     | '/libro-por-que-me-siento-asi'
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/en/cv'
+    | '/en/publications'
     | '/sesgo-del-observador-modelado/fulltext.pdf'
+    | '/en/'
+    | '/en/book/why-do-i-feel-this-way'
+    | '/en/research/modeled-observer-bias'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/curriculum'
     | '/libro-por-que-me-siento-asi'
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/en/cv'
+    | '/en/publications'
     | '/sesgo-del-observador-modelado/fulltext.pdf'
+    | '/en'
+    | '/en/book/why-do-i-feel-this-way'
+    | '/en/research/modeled-observer-bias'
   id:
     | '__root__'
     | '/'
+    | '/curriculum'
     | '/libro-por-que-me-siento-asi'
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/en/cv'
+    | '/en/publications'
     | '/sesgo-del-observador-modelado_/fulltext.pdf'
+    | '/en/'
+    | '/en/book/why-do-i-feel-this-way'
+    | '/en/research/modeled-observer-bias'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CurriculumRoute: typeof CurriculumRoute
   LibroPorQueMeSientoAsiRoute: typeof LibroPorQueMeSientoAsiRoute
   PublicacionesRoute: typeof PublicacionesRoute
   SesgoDelObservadorModeladoRoute: typeof SesgoDelObservadorModeladoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  EnCvRoute: typeof EnCvRoute
+  EnPublicationsRoute: typeof EnPublicationsRoute
   SesgoDelObservadorModeladoFulltextDotpdfRoute: typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
+  EnIndexRoute: typeof EnIndexRoute
+  EnBookWhyDoIFeelThisWayRoute: typeof EnBookWhyDoIFeelThisWayRoute
+  EnResearchModeledObserverBiasRoute: typeof EnResearchModeledObserverBiasRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -117,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/curriculum': {
+      id: '/curriculum'
+      path: '/curriculum'
+      fullPath: '/curriculum'
+      preLoaderRoute: typeof CurriculumRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/libro-por-que-me-siento-asi': {
@@ -147,6 +233,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/cv': {
+      id: '/en/cv'
+      path: '/en/cv'
+      fullPath: '/en/cv'
+      preLoaderRoute: typeof EnCvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/publications': {
+      id: '/en/publications'
+      path: '/en/publications'
+      fullPath: '/en/publications'
+      preLoaderRoute: typeof EnPublicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sesgo-del-observador-modelado_/fulltext.pdf': {
       id: '/sesgo-del-observador-modelado_/fulltext.pdf'
       path: '/sesgo-del-observador-modelado/fulltext.pdf'
@@ -154,17 +261,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SesgoDelObservadorModeladoFulltextDotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/book/why-do-i-feel-this-way': {
+      id: '/en/book/why-do-i-feel-this-way'
+      path: '/en/book/why-do-i-feel-this-way'
+      fullPath: '/en/book/why-do-i-feel-this-way'
+      preLoaderRoute: typeof EnBookWhyDoIFeelThisWayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/research/modeled-observer-bias': {
+      id: '/en/research/modeled-observer-bias'
+      path: '/en/research/modeled-observer-bias'
+      fullPath: '/en/research/modeled-observer-bias'
+      preLoaderRoute: typeof EnResearchModeledObserverBiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CurriculumRoute: CurriculumRoute,
   LibroPorQueMeSientoAsiRoute: LibroPorQueMeSientoAsiRoute,
   PublicacionesRoute: PublicacionesRoute,
   SesgoDelObservadorModeladoRoute: SesgoDelObservadorModeladoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  EnCvRoute: EnCvRoute,
+  EnPublicationsRoute: EnPublicationsRoute,
   SesgoDelObservadorModeladoFulltextDotpdfRoute:
     SesgoDelObservadorModeladoFulltextDotpdfRoute,
+  EnIndexRoute: EnIndexRoute,
+  EnBookWhyDoIFeelThisWayRoute: EnBookWhyDoIFeelThisWayRoute,
+  EnResearchModeledObserverBiasRoute: EnResearchModeledObserverBiasRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

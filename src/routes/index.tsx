@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
-import { getRequestOrigin } from "@/lib/origin.functions";
+import { abs, langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
 const TITLE = "Gabriel Bernardo Emmi Rodriguez — Investigador independiente";
@@ -8,20 +8,11 @@ const DESC =
   "Investigador independiente; trabajos sobre infraestructuras digitales adaptativas, configuración del contexto de referencia, comparación social y psicología del comportamiento.";
 
 export const Route = createFileRoute("/")({
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  head: ({ loaderData }) => {
-    const url = `${loaderData?.origin ?? ""}/`;
+  head: () => {
+    const url = abs("/");
     return {
-      meta: [
-        { title: TITLE },
-        { name: "description", content: DESC },
-        { property: "og:title", content: TITLE },
-        { property: "og:description", content: DESC },
-        { property: "og:type", content: "profile" },
-        { name: "twitter:card", content: "summary" },
-        { property: "og:url", content: url },
-      ],
-      links: [{ rel: "canonical", href: url }],
+      meta: pageMeta("/", TITLE, DESC, "profile"),
+      links: langLinks("/"),
       scripts: [
         {
           type: "application/ld+json",
@@ -80,7 +71,8 @@ function Home() {
         </li>
       </ul>
       <p className="mt-10">
-        <Link to="/publicaciones" className="btn-outline">Ver todas las publicaciones</Link>
+        <Link to="/publicaciones" className="btn-outline">Ver todas las publicaciones</Link>{" "}
+        <Link to="/curriculum" className="btn-outline">Currículum académico</Link>
       </p>
     </SiteShell>
   );

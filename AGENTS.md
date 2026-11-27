@@ -30,3 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Serve SOM full text through the adjacent public server route using a fixed Zenodo source and a Web Streams helper; this keeps scholarly PDF links same-origin without duplicating or modifying files.
+- Bilingual site: Spanish URLs are originals; English mirrors live under /en and are paired in src/lib/i18n.ts PAGE_PAIRS (drives canonical, hreflang, sitemap and the ES|EN switch).
+- citation_* Highwire tags only on the Spanish work pages, never on English mirrors, so Scholar sees one record per work.
+- CV facts live in src/lib/cv.ts and contain only author-declared data; no institutions, dates or positions.

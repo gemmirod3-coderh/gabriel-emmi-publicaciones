@@ -1,28 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/SiteShell";
-import { getRequestOrigin } from "@/lib/origin.functions";
+import { langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
 const TITLE = "Publicaciones — Gabriel Bernardo Emmi Rodriguez";
 const DESC = "Bibliografía de Gabriel Bernardo Emmi Rodriguez: working paper SOM y libro, con DOI y registros en Zenodo.";
 
 export const Route = createFileRoute("/publicaciones")({
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  head: ({ loaderData }) => {
-    const url = `${loaderData?.origin ?? ""}/publicaciones`;
-    return {
-      meta: [
-        { title: TITLE },
-        { name: "description", content: DESC },
-        { property: "og:title", content: TITLE },
-        { property: "og:description", content: DESC },
-        { property: "og:type", content: "website" },
-        { name: "twitter:card", content: "summary" },
-        { property: "og:url", content: url },
-      ],
-      links: [{ rel: "canonical", href: url }],
-    };
-  },
+  head: () => ({ meta: pageMeta("/publicaciones", TITLE, DESC), links: langLinks("/publicaciones") }),
   component: Pubs,
 });
 

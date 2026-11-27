@@ -1,26 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MetaRow, SiteShell } from "@/components/SiteShell";
-import { getRequestOrigin } from "@/lib/origin.functions";
+import { abs, langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_ID, ORCID_URL } from "@/lib/works";
 
 const DESC = `Libro de ${AUTHOR} (2026, versión 0.1), de acceso abierto en Zenodo bajo licencia CC BY-NC-ND 4.0.`;
 
 export const Route = createFileRoute("/libro-por-que-me-siento-asi")({
-  loader: async () => ({ origin: await getRequestOrigin() }),
-  head: ({ loaderData }) => {
-    const url = `${loaderData?.origin ?? ""}${BOOK.path}`;
+  head: () => {
+    const url = abs(BOOK.path);
     return {
       meta: [
-        { title: `${BOOK.title} — Libro de ${AUTHOR}` },
-        { name: "description", content: DESC },
-        { property: "og:title", content: BOOK.title },
-        { property: "og:description", content: DESC },
-        { property: "og:type", content: "book" },
-        { name: "twitter:card", content: "summary" },
-        { property: "og:url", content: url },
+        ...pageMeta(BOOK.path, `${BOOK.title} — Libro de ${AUTHOR}`, DESC, "book"),
         { property: "book:release_date", content: BOOK.date },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: langLinks(BOOK.path),
       scripts: [
         {
           type: "application/ld+json",

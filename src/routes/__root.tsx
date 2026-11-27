@@ -5,6 +5,7 @@ import {
   createRootRouteWithContext,
   useRouter,
   HeadContent,
+  useRouterState,
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
@@ -86,7 +87,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Gabriel Bernardo Emmi Rodriguez" },
       { name: "robots", content: "index,follow" },
       { property: "og:site_name", content: "Gabriel Bernardo Emmi Rodriguez" },
-      { property: "og:locale", content: "es_AR" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -111,8 +111,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const lang = path === "/en" || path.startsWith("/en/") ? "en" : "es";
   return (
-    <html lang="es">
+    <html lang={lang}>
       <head>
         <HeadContent />
       </head>

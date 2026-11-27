@@ -56,4 +56,4 @@ export const BOOK = {
     "https://zenodo.org/records/23343166/files/por%20qu%C3%A9%20me%20siento%20as%C3%AD%20si%20mi%20vida%20est%C3%A1%20bien%20edici%C3%B3n%20gratuita%2001pdf%20(1).pdf?download=1",
 } as const;
 
-export const PAGES = ["/", SOM.path, BOOK.path, "/publicaciones"];
+export const PAGES = ["/", SOM.path, BOOK.path, "/publicaciones", "/curriculum"];

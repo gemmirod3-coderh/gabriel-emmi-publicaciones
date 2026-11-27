@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MetaRow, SiteShell } from "@/components/SiteShell";
+import { langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, ORCID_ID, ORCID_URL, SITE_ORIGIN, SOM } from "@/lib/works";
 
 const DESC =
@@ -12,15 +13,9 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
     const d = SOM.date.replaceAll("-", "/");
     return {
       meta: [
-        { title: `${SOM.shortTitle} — Working paper v3.0 · ${AUTHOR}` },
-        { name: "description", content: DESC },
-        { property: "og:title", content: SOM.title },
-        { property: "og:description", content: DESC },
-        { property: "og:type", content: "article" },
-        { name: "twitter:card", content: "summary" },
-        { property: "og:url", content: url },
+        ...pageMeta(SOM.path, `${SOM.shortTitle} — Working paper v3.0 · ${AUTHOR}`, DESC, "article"),
         { name: "citation_title", content: SOM.title },
-        { name: "citation_author", content: AUTHOR },
+        { name: "citation_author", content: "Emmi Rodriguez, Gabriel Bernardo" },
         { name: "citation_author_orcid", content: ORCID_URL },
         { name: "citation_publication_date", content: d },
         { name: "citation_online_date", content: d },
@@ -34,7 +29,7 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
         { name: "DC.rights", content: SOM.licenseUrl },
       ],
       links: [
-        { rel: "canonical", href: url },
+        ...langLinks(SOM.path),
         { rel: "alternate", type: "application/pdf", href: pdfUrl },
       ],
       scripts: [
