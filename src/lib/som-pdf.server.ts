@@ -15,7 +15,7 @@ function unavailable(status = 502) {
 export async function streamSomPdf(): Promise<Response> {
   try {
     const upstream = await fetch(SOM.upstreamPdfUrl, {
-      headers: { Accept: "application/pdf, application/octet-stream;q=0.9, */*;q=0.8", "Accept-Encoding": "identity" },
+      headers: { Accept: "*/*", "Accept-Encoding": "identity" },
       signal: AbortSignal.timeout(30_000),
       redirect: "follow",
     });
