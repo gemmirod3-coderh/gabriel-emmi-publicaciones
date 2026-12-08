@@ -20,7 +20,7 @@ export const SOM = {
   doiUrl: "https://doi.org/10.5281/zenodo.23695153",
   conceptDoiUrl: "https://doi.org/10.5281/zenodo.22902725",
   zenodoUrl: "https://zenodo.org/records/23695153",
-  pdfUrl: `${SITE_ORIGIN}/som-v3.pdf`,
+  pdfUrl: "https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content",
   upstreamPdfUrl:
     "https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content",
   earlier: [
