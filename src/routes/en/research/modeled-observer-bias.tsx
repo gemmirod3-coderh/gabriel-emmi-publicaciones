@@ -5,7 +5,7 @@ import { AUTHOR, ORCID_ID, ORCID_URL, SOM } from "@/lib/works";
 
 const P = "/en/research/modeled-observer-bias";
 const DESC =
-  "English overview of the theoretical working paper (v3.0, 2026) by Gabriel Bernardo Emmi Rodriguez on Modeled Observer Bias (SOM). The paper is in Spanish; the Spanish page is the bibliographic record.";
+  "English overview of the theoretical working paper (v3.0, 2026) by Gabriel Bernardo Emmi Rodríguez on Modeled Observer Bias (SOM). The paper is in Spanish; the Spanish page is the bibliographic record.";
 
 // English mirror: no citation_* tags, so Google Scholar sees one record (the Spanish page).
 export const Route = createFileRoute("/en/research/modeled-observer-bias")({

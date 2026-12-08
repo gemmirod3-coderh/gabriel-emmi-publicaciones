@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/SiteShell";
 import { abs, langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
-const TITLE = "Gabriel Bernardo Emmi Rodriguez — Investigador independiente";
+const TITLE = "Gabriel Bernardo Emmi Rodríguez — Investigador independiente";
 const DESC =
   "Investigador independiente; trabajos sobre infraestructuras digitales adaptativas, configuración del contexto de referencia, comparación social y psicología del comportamiento.";
 
@@ -22,6 +22,7 @@ export const Route = createFileRoute("/")({
             name: AUTHOR,
             description: DESC,
             url,
+            mainEntityOfPage: url,
             sameAs: [ORCID_URL, SCHOLAR_URL],
             identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: "0009-0007-4586-6325" },
           }),

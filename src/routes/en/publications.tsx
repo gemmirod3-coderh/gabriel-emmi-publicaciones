@@ -6,8 +6,8 @@ import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 const P = "/en/publications";
 export const Route = createFileRoute("/en/publications")({
   head: () => ({
-    meta: pageMeta(P, "Publications — Gabriel Bernardo Emmi Rodriguez",
-      "Bibliography of Gabriel Bernardo Emmi Rodriguez: the SOM working paper and a book, with DOIs and Zenodo records."),
+    meta: pageMeta(P, "Publications — Gabriel Bernardo Emmi Rodríguez",
+      "Bibliography of Gabriel Bernardo Emmi Rodríguez: the SOM working paper and a book, with DOIs and Zenodo records."),
     links: langLinks(P),
   }),
   component: Pubs,

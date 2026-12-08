@@ -26,7 +26,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <Logo className="h-11 w-11 shrink-0" />
             <span className="leading-tight text-foreground">
               <span className="block text-[0.7rem] tracking-[0.2em] font-semibold">GABRIEL BERNARDO</span>
-              <span className="block text-[0.7rem] tracking-[0.2em] font-semibold">EMMI RODRIGUEZ</span>
+              <span className="block text-[0.7rem] tracking-[0.2em] font-semibold">EMMI RODRÍGUEZ</span>
             </span>
           </Link>
           <nav aria-label={t.nav} className="flex flex-wrap gap-x-5 gap-y-2 text-sm items-center">
@@ -60,7 +60,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
 
 export function MetaRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid grid-cols-[9rem_1fr] gap-3 py-2 border-b border-border text-sm">
+    <div className="grid grid-cols-[9rem_minmax(0,1fr)] gap-3 py-2 border-b border-border text-sm">
       <dt className="text-muted-foreground">{label}</dt>
       <dd className="break-words">{children}</dd>
     </div>

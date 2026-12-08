@@ -15,6 +15,7 @@ import { Route as LibroPorQueMeSientoAsiRouteImport } from './routes/libro-por-q
 import { Route as PublicacionesRouteImport } from './routes/publicaciones'
 import { Route as SesgoDelObservadorModeladoRouteImport } from './routes/sesgo-del-observador-modelado'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as SomV3DotpdfRouteImport } from './routes/som-v3[.]pdf'
 import { Route as EnIndexRouteImport } from './routes/en/index'
 import { Route as EnCvRouteImport } from './routes/en/cv'
 import { Route as EnPublicationsRouteImport } from './routes/en/publications'
@@ -51,6 +52,11 @@ const SesgoDelObservadorModeladoRoute =
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SomV3DotpdfRoute = SomV3DotpdfRouteImport.update({
+  id: '/som-v3.pdf',
+  path: '/som-v3.pdf',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnIndexRoute = EnIndexRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/som-v3.pdf': typeof SomV3DotpdfRoute
   '/en/cv': typeof EnCvRoute
   '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/som-v3.pdf': typeof SomV3DotpdfRoute
   '/en/cv': typeof EnCvRoute
   '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/publicaciones': typeof PublicacionesRoute
   '/sesgo-del-observador-modelado': typeof SesgoDelObservadorModeladoRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/som-v3.pdf': typeof SomV3DotpdfRoute
   '/en/cv': typeof EnCvRoute
   '/en/publications': typeof EnPublicationsRoute
   '/sesgo-del-observador-modelado_/fulltext.pdf': typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/som-v3.pdf'
     | '/en/cv'
     | '/en/publications'
     | '/sesgo-del-observador-modelado/fulltext.pdf'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/som-v3.pdf'
     | '/en/cv'
     | '/en/publications'
     | '/sesgo-del-observador-modelado/fulltext.pdf'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/publicaciones'
     | '/sesgo-del-observador-modelado'
     | '/sitemap.xml'
+    | '/som-v3.pdf'
     | '/en/cv'
     | '/en/publications'
     | '/sesgo-del-observador-modelado_/fulltext.pdf'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   PublicacionesRoute: typeof PublicacionesRoute
   SesgoDelObservadorModeladoRoute: typeof SesgoDelObservadorModeladoRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  SomV3DotpdfRoute: typeof SomV3DotpdfRoute
   EnCvRoute: typeof EnCvRoute
   EnPublicationsRoute: typeof EnPublicationsRoute
   SesgoDelObservadorModeladoFulltextDotpdfRoute: typeof SesgoDelObservadorModeladoFulltextDotpdfRoute
@@ -231,6 +244,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/som-v3.pdf': {
+      id: '/som-v3.pdf'
+      path: '/som-v3.pdf'
+      fullPath: '/som-v3.pdf'
+      preLoaderRoute: typeof SomV3DotpdfRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en/': {
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   PublicacionesRoute: PublicacionesRoute,
   SesgoDelObservadorModeladoRoute: SesgoDelObservadorModeladoRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  SomV3DotpdfRoute: SomV3DotpdfRoute,
   EnCvRoute: EnCvRoute,
   EnPublicationsRoute: EnPublicationsRoute,
   SesgoDelObservadorModeladoFulltextDotpdfRoute:

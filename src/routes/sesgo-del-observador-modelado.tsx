@@ -4,7 +4,7 @@ import { langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, ORCID_ID, ORCID_URL, SITE_ORIGIN, SOM } from "@/lib/works";
 
 const DESC =
-  "Working paper teórico (v3.0, 2026) de Gabriel Bernardo Emmi Rodriguez sobre el Sesgo del Observador Modelado (SOM) y la configuración adaptativa del contexto de referencia.";
+  "Working paper teórico (v3.0, 2026) de Gabriel Bernardo Emmi Rodríguez sobre el Sesgo del Observador Modelado (SOM) y la configuración adaptativa del contexto de referencia.";
 
 export const Route = createFileRoute("/sesgo-del-observador-modelado")({
   head: () => {
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
       meta: [
         ...pageMeta(SOM.path, `${SOM.shortTitle} — Working paper v3.0 · ${AUTHOR}`, DESC, "article"),
         { name: "citation_title", content: SOM.title },
-        { name: "citation_author", content: "Emmi Rodriguez, Gabriel Bernardo" },
+        { name: "citation_author", content: "Emmi Rodríguez, Gabriel Bernardo" },
         { name: "citation_author_orcid", content: ORCID_URL },
         { name: "citation_publication_date", content: d },
         { name: "citation_online_date", content: d },

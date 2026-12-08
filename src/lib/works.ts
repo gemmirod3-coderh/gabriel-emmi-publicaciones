@@ -1,13 +1,13 @@
-export const AUTHOR = "Gabriel Bernardo Emmi Rodriguez";
+export const AUTHOR = "Gabriel Bernardo Emmi Rodríguez";
 export const ORCID_ID = "0009-0007-4586-6325";
 export const ORCID_URL = `https://orcid.org/${ORCID_ID}`;
 export const SCHOLAR_URL = "https://scholar.google.com/citations?user=M5YNrVwAAAAJ&hl=es";
 export const SITE_ORIGIN = "https://gabriel-emmi-publicaciones.lovable.app";
-export const SITE_NAME = "Gabriel Bernardo Emmi Rodriguez — Publicaciones";
+export const SITE_NAME = "Gabriel Bernardo Emmi Rodríguez — Publicaciones";
 
 export const SOM = {
   path: "/sesgo-del-observador-modelado",
-  fulltextPath: "/sesgo-del-observador-modelado/fulltext.pdf",
+  fulltextPath: "/som-v3.pdf",
   title:
     "Sesgo del Observador Modelado (SOM): Configuración adaptativa del contexto de referencia mediante infraestructuras digitales de selección, personalización, generación y mediación",
   shortTitle: "Sesgo del Observador Modelado (SOM)",
@@ -20,7 +20,8 @@ export const SOM = {
   doiUrl: "https://doi.org/10.5281/zenodo.23695153",
   conceptDoiUrl: "https://doi.org/10.5281/zenodo.22902725",
   zenodoUrl: "https://zenodo.org/records/23695153",
-  pdfUrl:
+  pdfUrl: `${SITE_ORIGIN}/som-v3.pdf`,
+  upstreamPdfUrl:
     "https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content",
   earlier: [
     { label: "Versión 1", url: "https://doi.org/10.5281/zenodo.22902726" },

@@ -4,7 +4,7 @@ import { abs, langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_ID, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
 const P = "/en";
-const TITLE = "Gabriel Bernardo Emmi Rodriguez — Independent researcher";
+const TITLE = "Gabriel Bernardo Emmi Rodríguez — Independent researcher";
 const DESC =
   "Independent researcher; work on adaptive digital infrastructures, configuration of the reference context, social comparison and behavioral psychology.";
 
@@ -13,7 +13,7 @@ export const Route = createFileRoute("/en/")({
     meta: pageMeta(P, TITLE, DESC, "profile"),
     links: langLinks(P),
     scripts: [{ type: "application/ld+json", children: JSON.stringify({
-      "@context": "https://schema.org", "@type": "Person", name: AUTHOR, description: DESC, url: abs(P),
+      "@context": "https://schema.org", "@type": "Person", name: AUTHOR, description: DESC, url: abs(P), mainEntityOfPage: abs(P),
       sameAs: [ORCID_URL, SCHOLAR_URL], identifier: { "@type": "PropertyValue", propertyID: "ORCID", value: ORCID_ID },
     }) }],
   }),

@@ -3,8 +3,8 @@ import { SiteShell } from "@/components/SiteShell";
 import { langLinks, pageMeta } from "@/lib/i18n";
 import { AUTHOR, BOOK, ORCID_URL, SCHOLAR_URL, SOM } from "@/lib/works";
 
-const TITLE = "Publicaciones — Gabriel Bernardo Emmi Rodriguez";
-const DESC = "Bibliografía de Gabriel Bernardo Emmi Rodriguez: working paper SOM y libro, con DOI y registros en Zenodo.";
+const TITLE = "Publicaciones — Gabriel Bernardo Emmi Rodríguez";
+const DESC = "Bibliografía de Gabriel Bernardo Emmi Rodríguez: working paper SOM y libro, con DOI y registros en Zenodo.";
 
 export const Route = createFileRoute("/publicaciones")({
   head: () => ({ meta: pageMeta("/publicaciones", TITLE, DESC), links: langLinks("/publicaciones") }),
