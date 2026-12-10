@@ -29,7 +29,7 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-- Serve SOM full text at the root-level /som-v3.pdf route, preserving the legacy endpoint, using a separate fixed Zenodo upstream URL and a Web Streams helper; this keeps scholarly PDF links same-origin without duplicating or modifying files.
+- Serve SOM full text from the byte-verified public/som-v3.pdf static asset, with no colliding runtime route; redirect the legacy fulltext endpoint to it so scholarly downloads do not depend on runtime Zenodo access.
 - Bilingual site: Spanish URLs are originals; English mirrors live under /en and are paired in src/lib/i18n.ts PAGE_PAIRS (drives canonical, hreflang, sitemap and the ES|EN switch).
 - citation_* Highwire tags only on the Spanish work pages, never on English mirrors, so Scholar sees one record per work.
 - CV facts live in src/lib/cv.ts and contain only author-declared data; no institutions, dates or positions.

@@ -14,18 +14,17 @@ describe("Scholarly identity links", () => {
 
   it("uses a root-level PDF next to the Spanish abstract landing page", () => {
     expect(SOM.fulltextPath).toBe("/som-v3.pdf");
-    expect(SOM.pdfUrl).toBe("https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content");
-    expect(SOM.upstreamPdfUrl).toBe("https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content");
+    expect(SOM.pdfUrl).toBe("https://gabriel-emmi-publicaciones.lovable.app/som-v3.pdf");
   });
 
-  it("omits unverified same-origin citation PDF while keeping verified official links", () => {
+  it("uses the verified same-origin static PDF in scholarly metadata", () => {
     const head = (SomRoute.options.head as unknown as () => {
       meta: { name?: string; content?: string }[];
       links: { rel?: string; type?: string; href?: string }[];
       scripts: { children?: string }[];
     })();
     expect(head.meta.find((entry) => entry.name === "citation_pdf_url")?.content)
-      .toBeUndefined();
+      .toBe("https://gabriel-emmi-publicaciones.lovable.app/som-v3.pdf");
     expect(head.meta.find((entry) => entry.name === "citation_author")?.content)
       .toBe("Emmi Rodríguez, Gabriel Bernardo");
     expect(head.links.find((entry) => entry.type === "application/pdf")?.href).toBe(SOM.pdfUrl);

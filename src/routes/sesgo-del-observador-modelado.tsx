@@ -19,7 +19,7 @@ export const Route = createFileRoute("/sesgo-del-observador-modelado")({
         { name: "citation_author_orcid", content: ORCID_URL },
         { name: "citation_publication_date", content: d },
         { name: "citation_online_date", content: d },
-        // Omit citation_pdf_url until the same-origin stream is verified in production.
+        { name: "citation_pdf_url", content: pdfUrl },
         { name: "citation_doi", content: SOM.doi },
         { name: "citation_abstract", content: SOM.abstractEn },
         { name: "citation_keywords", content: SOM.keywords.join("; ") },

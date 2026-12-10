@@ -1,55 +1,23 @@
 // @vitest-environment node
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { streamSomPdf } from "@/lib/som-pdf.server";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
 
-afterEach(() => vi.unstubAllGlobals());
+const pdf = readFileSync(new URL("../../public/som-v3.pdf", import.meta.url));
 
-describe("Public SOM PDF", () => {
-  it("streams unchanged version-3 bytes with PDF headers and public caching", async () => {
-    const bytes = new TextEncoder().encode("%PDF-1.7\nunchanged test bytes");
-    const fetchSource = vi.fn().mockResolvedValue(new Response(bytes, {
-      headers: { "Content-Type": "application/octet-stream", "Content-Length": String(bytes.length), "Set-Cookie": "upstream-only=value" },
-    }));
-    vi.stubGlobal("fetch", fetchSource);
-    const response = await streamSomPdf();
-    expect(fetchSource.mock.calls[0]?.[0]).toBe("https://zenodo.org/api/records/23695153/files/SOM_Sesgo_del_Observador_Modelado_v3.pdf/content");
-    expect(response.status).toBe(200);
-    expect(response.headers.get("Content-Type")).toBe("application/pdf");
-    expect(response.headers.get("Content-Length")).toBe(String(bytes.length));
-    expect(response.headers.get("Content-Disposition")).toBe('inline; filename="SOM_Sesgo_del_Observador_Modelado_v3.pdf"');
-    expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600, s-maxage=86400");
-    expect(response.headers.has("Set-Cookie")).toBe(false);
-    expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes);
+describe("Static public SOM v3 PDF", () => {
+  it("preserves the exact official 717,780-byte binary", () => {
+    expect(pdf.byteLength).toBe(717780);
+    expect(createHash("sha256").update(pdf).digest("hex"))
+      .toBe("06f3c2e1331be60cc07c64c54ca87d5040c68825d009252b72a70d3bc3dbca36");
   });
 
-  it("handles upstream HTTP errors without redirecting or returning HTML", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("upstream failure", { status: 503 })));
-    const response = await streamSomPdf();
-    expect(response.status).toBe(502);
-    expect(response.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
-    expect(response.headers.get("Cache-Control")).toBe("no-store");
-    expect(response.headers.has("Location")).toBe(false);
+  it("retains PDF 1.7 format", () => {
+    expect(pdf.subarray(0, 8).toString("ascii")).toBe("%PDF-1.7");
   });
 
-  it("rejects an HTML wrapper even when upstream reports success", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("<html>Not a PDF</html>")));
-    expect((await streamSomPdf()).status).toBe(502);
-  });
-
-  it("handles network failures cleanly", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("network error")));
-    expect((await streamSomPdf()).status).toBe(502);
-  });
-
-  it("handles upstream timeouts cleanly", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new DOMException("timeout", "TimeoutError")));
-    expect((await streamSomPdf()).status).toBe(504);
-  });
-
-  it("does not preserve compressed content length after decoding", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("%PDF-1.7\n", {
-      headers: { "Content-Encoding": "gzip", "Content-Length": "30" },
-    })));
-    expect((await streamSomPdf()).headers.has("Content-Length")).toBe(false);
+  it("has no colliding root runtime proxy or obsolete streaming helper", () => {
+    expect(existsSync(new URL("../routes/som-v3[.]pdf.ts", import.meta.url))).toBe(false);
+    expect(existsSync(new URL("../lib/som-pdf.server.ts", import.meta.url))).toBe(false);
   });
 });

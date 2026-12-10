@@ -1,6 +1,6 @@
-# Academic indexability corrections
-- [x] Normalize author presentation with accent, preserving existing works and CV.
-- [x] Add root-level SOM stream and verify unchanged bytes in preview.
-- [x] Verify metadata, identity links, bilingual sitemap, book PDF, 12 tests and automatic build.
-- [ ] Enable same-origin Scholar PDF in production: both streaming endpoints return 502 after deployment; keep verified Zenodo downloads and omit citation_pdf_url until resolved. No binary stored.
-- [x] Verify final safe publication in production: all ten pages public, metadata and official downloads retained.
+# Draft-only static SOM PDF fix
+- [x] Obtain official SOM v3 PDF and verify exact 717,780 bytes and SHA-256.
+- [x] Replace the root runtime proxy with public/som-v3.pdf; redirect the legacy URL and remove the unused helper.
+- [x] Restore same-origin Scholar PDF metadata without changing bibliographic identity.
+- [x] Verify 9 tests across 3 files; automatic build OK; PDF has 44 pages; draft static response HTTP 200 application/pdf, no redirect, exact bytes and SHA-256.
+- [x] Keep all changes in this draft; do not publish or deploy.
